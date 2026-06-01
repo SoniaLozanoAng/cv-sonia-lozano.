@@ -6,7 +6,7 @@
     <title>Sonia Lozano Anguiano - Portfolio & CV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght=0,400;0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary-color: #B58373; /* Tono Terracota/Rose */
@@ -14,6 +14,7 @@
             --text-dark: #2C2C2C;
             --text-light: #5A5A5A;
             --accent-color: #D4B8B1;
+            --hover-bg: #FDFBFB;
         }
 
         body {
@@ -34,46 +35,89 @@
             grid-template-columns: 35% 65%;
             overflow: hidden;
             border-radius: 8px;
+            transition: all 0.3s ease;
         }
 
-        /* Columna Izquierda */
+        /* Columna Izquierda (Sidebar) */
         .sidebar {
             background-color: var(--primary-color);
             color: #ffffff;
-            padding: 50px 30px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
         }
 
-        .sidebar h1 {
+        .profile-header h1 {
             font-family: 'Playfair Display', serif;
             font-size: 2.2rem;
-            margin-bottom: 5px;
+            margin: 0 0 5px 0;
             line-height: 1.2;
         }
 
-        .sidebar h2 {
-            font-size: 1rem;
+        .profile-header h2 {
+            font-size: 0.95rem;
             font-weight: 300;
             letter-spacing: 2px;
             text-transform: uppercase;
-            margin-bottom: 40px;
+            margin: 0;
             color: #F0E6E4;
         }
 
-        .contact-info, .skills-info, .education-info {
-            margin-bottom: 40px;
+        /* Botones de Acción (PDF / LINKEDIN) */
+        .actions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .btn-action:hover {
+            background-color: #ffffff;
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            border-color: #ffffff;
+        }
+
+        .btn-action:active {
+            transform: translateY(0);
+        }
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
         }
 
         .sidebar-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            border-bottom: 1px solid var(--accent-color);
+            font-size: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
             padding-bottom: 8px;
             margin-bottom: 15px;
+            letter-spacing: 0.5px;
         }
 
         .sidebar p {
             font-size: 0.9rem;
-            margin: 8px 0;
+            margin: 6px 0;
             font-weight: 300;
         }
 
@@ -88,6 +132,8 @@
             margin-bottom: 10px;
             display: flex;
             align-items: center;
+            transition: transform 0.25s ease, color 0.25s ease;
+            cursor: default;
         }
 
         .skills-list li::before {
@@ -95,42 +141,110 @@
             color: var(--accent-color);
             margin-right: 10px;
             font-size: 0.8rem;
+            transition: color 0.25s ease;
         }
 
-        /* Columna Derecha */
+        /* Interactividad en la lista de habilidades */
+        .skills-list li:hover {
+            transform: translateX(6px);
+            color: #2C2C2C;
+        }
+
+        .skills-list li:hover::before {
+            color: #2C2C2C;
+        }
+
+        /* Contenedor Código QR */
+        .qr-container {
+            margin-top: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .qr-code {
+            background: white;
+            padding: 8px;
+            border-radius: 4px;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 120px;
+            height: 120px;
+        }
+
+        .qr-text {
+            font-size: 0.8rem !important;
+            margin-top: 12px !important;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* Columna Derecha (Contenido Principal) */
         .main-content {
             padding: 50px 40px;
+            background-color: #ffffff;
         }
 
         .section {
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
 
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+            font-size: 1.7rem;
             color: var(--primary-color);
+            margin-top: 0;
             margin-bottom: 20px;
-            position: relative;
+            border-bottom: 1px solid #F0E6E4;
+            padding-bottom: 5px;
         }
 
         .about-text {
-            font-size: 1.05rem;
+            font-size: 1rem;
             color: var(--text-light);
             font-style: italic;
             border-left: 3px solid var(--primary-color);
             padding-left: 15px;
+            margin: 0;
         }
 
+        /* Bloques de experiencia interactivos */
         .job {
-            margin-bottom: 25px;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .job:hover {
+            background-color: var(--hover-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(181, 131, 115, 0.08);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
         }
 
         .job-title {
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--text-dark);
-            margin: 0 0 5px 0;
+            margin: 0;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 400;
+            white-space: nowrap;
         }
 
         .job-company {
@@ -140,20 +254,14 @@
             margin: 0 0 10px 0;
         }
 
-        .job-date {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            float: right;
-            font-weight: 400;
-        }
-
         .job-desc {
             font-size: 0.95rem;
             color: var(--text-light);
             text-align: justify;
+            margin: 0;
         }
 
-        /* Responsive */
+        /* Estilos Adaptativos para Móviles */
         @media (max-width: 768px) {
             .container {
                 grid-template-columns: 1fr;
@@ -166,10 +274,61 @@
             .main-content {
                 padding: 40px 20px;
             }
-            .job-date {
-                float: none;
-                display: block;
-                margin-bottom: 5px;
+            .job-header {
+                flex-direction: column;
+                gap: 2px;
+            }
+            .job:hover {
+                transform: none;
+                box-shadow: none;
+            }
+        }
+
+        /* 🖨️ ESTILOS EXCLUSIVOS PARA IMPRESIÓN / EXPORTACIÓN A PDF */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000000;
+                font-size: 12pt;
+            }
+            .container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                grid-template-columns: 32% 68%;
+                background: #ffffff;
+            }
+            .sidebar {
+                background-color: #EFE6E2 !important; /* Tono suavizado para ahorrar tinta */
+                color: #000000 !important;
+                padding: 25px 20px;
+            }
+            .sidebar-title {
+                border-bottom: 1px solid #A0A0A0;
+                color: #000000;
+            }
+            .profile-header h2, .job-company {
+                color: #7D4F43 !important;
+            }
+            .skills-list li:hover {
+                transform: none;
+            }
+            /* Ocultamos los elementos interactivos que no tienen sentido en papel */
+            .actions-container, .qr-container {
+                display: none !important;
+            }
+            .main-content {
+                padding: 25px 30px;
+                background: #ffffff;
+            }
+            .job {
+                padding: 5px 0;
+                page-break-inside: avoid;
+            }
+            .job:hover {
+                transform: none !important;
+                box-shadow: none !important;
+                background-color: transparent !important;
             }
         }
     </style>
@@ -177,19 +336,34 @@
 <body>
 
 <div class="container">
-    <!-- Columna Izquierda: Perfil y Datos -->
+    <!-- Columna Izquierda: Perfil, Acciones y Datos -->
     <div class="sidebar">
-        <h1>Sonia Lozano Anguiano</h1>
-        <h2>Retail & Visual Merchandising</h2>
+        <div class="profile-header">
+            <h1>Sonia Lozano Anguiano</h1>
+            <h2>Retail & Visual Merchandising</h2>
+        </div>
 
-        <div class="contact-info">
+        <!-- Panel de Acciones Interactivas -->
+        <div class="actions-container">
+            <button class="btn-action" onclick="window.print()">
+                <!-- Icono de descarga incorporado en código limpio -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Descargar PDF / Imprimir
+            </button>
+            <a href="https://www.linkedin.com/in/sonialozanoanguiano" target="_blank" class="btn-action">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                Ver LinkedIn Digital
+            </a>
+        </div>
+
+        <div class="sidebar-section">
             <div class="sidebar-title">Contacto</div>
             <p>📍 28045 Madrid</p>
             <p>📱 +34 680 637 668</p>
             <p>✉️ sonia.l.anguiano@hotmail.es</p>
         </div>
 
-        <div class="skills-info">
+        <div class="sidebar-section">
             <div class="sidebar-title">Herramientas & IT</div>
             <ul class="skills-list">
                 <li>SAP & Citrix</li>
@@ -199,7 +373,7 @@
             </ul>
         </div>
 
-        <div class="skills-info">
+        <div class="sidebar-section">
             <div class="sidebar-title">Competencias</div>
             <ul class="skills-list">
                 <li>Gestión y Administración</li>
@@ -210,7 +384,7 @@
             </ul>
         </div>
 
-        <div class="education-info">
+        <div class="sidebar-section">
             <div class="sidebar-title">Educación</div>
             <p><strong>Curso Avanzado de Inglés Comercial</strong><br>British Studium (2018-2022)</p>
             <br>
@@ -218,15 +392,21 @@
             <br>
             <p><strong>Téc. Superior en Asesoría de Imagen Personal y Protocolo</strong><br>IES Santa Engracia (2009-2011)</p>
         </div>
+
+        <!-- Contenedor dinámico del código QR -->
+        <div class="qr-container">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&color=2C2C2C&data=https://www.linkedin.com/in/sonialozanoanguiano" alt="Código QR de LinkedIn" class="qr-code">
+            <p class="qr-text">Escanea para abrir el perfil</p>
+        </div>
     </div>
 
-    <!-- Columna Derecha: Experiencia -->
+    <!-- Columna Derecha: Experiencia Principal -->
     <div class="main-content">
         
         <div class="section">
             <h3 class="section-title">Objetivos Profesionales</h3>
             <p class="about-text">
-                Brindar soluciones creativas y experiencias trascendentales a través de un producto o servicio. Dispuesta a seguir aprendiendo con la mejor actitud, demostrando que todo suma. Especial interés en el sector de la imagen, perfumes y maquillajes.
+                Brindar soluciones creativas y experiencias trascendales a través de un producto o servicio. Dispuesta a seguir aprendiendo con la mejor actitud, demostrando que todo suma. Especial interés en el sector del asesoramiento estético, perfumes y maquillajes.
             </p>
         </div>
 
@@ -234,37 +414,55 @@
             <h3 class="section-title">Experiencia Profesional</h3>
 
             <div class="job">
-                <h4 class="job-title">Store Manager / Visual Merchandiser <span class="job-date">2016 - Actualidad</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Store Manager / Visual Merchandiser</h4>
+                    <span class="job-date">2016 - Actualidad</span>
+                </div>
                 <p class="job-company">VF Corporation (Eastpak - El Corte Inglés)</p>
                 <p class="job-desc">Responsable integral de la gestión y la administración del córner. Encargada del visual merchandising y del asesoramiento personalizado, asegurando los estándares de calidad de la marca Eastpak dentro del grupo VF.</p>
             </div>
 
             <div class="job">
-                <h4 class="job-title">Especialista en Logística y Retail <span class="job-date">2015 - 2016</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Especialista en Logística y Retail</h4>
+                    <span class="job-date">2015 - 2016</span>
+                </div>
                 <p class="job-company">SVD SiVasDescalzo</p>
                 <p class="job-desc">Gestión operativa abarcando desde la exposición de nuevas firmas hasta la reposición de stock. Preparación del picking y packing de pedidos online en almacén. Responsable del visual, cobro, gestión de devoluciones, y apertura/cierre de tienda.</p>
             </div>
 
             <div class="job">
-                <h4 class="job-title">Vendedora Especialista <span class="job-date">2015</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Vendedora Especialista</h4>
+                    <span class="job-date">2015</span>
+                </div>
                 <p class="job-company">Primark Gran Vía</p>
                 <p class="job-desc">Participación clave en la inauguración de la primera tienda del grupo Associated British Foods en Madrid. Funciones de reposición, venta directa y atención al cliente en un entorno de alto volumen.</p>
             </div>
 
             <div class="job">
-                <h4 class="job-title">Vendedora Especialista <span class="job-date">2012</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Vendedora Especialista</h4>
+                    <span class="job-date">2012</span>
+                </div>
                 <p class="job-company">Decathlon</p>
                 <p class="job-desc">Atención al cliente personalizada, asesoramiento técnico, venta y reposición continua de productos deportivos.</p>
             </div>
 
             <div class="job">
-                <h4 class="job-title">Atención al Cliente y Stock <span class="job-date">2011</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Atención al Cliente y Stock</h4>
+                    <span class="job-date">2011</span>
+                </div>
                 <p class="job-company">C&A</p>
                 <p class="job-desc">Realización de pedidos, control logístico básico, reposición de stock en planta y atención directa al cliente.</p>
             </div>
 
             <div class="job">
-                <h4 class="job-title">Maquilladora Profesional <span class="job-date">2009</span></h4>
+                <div class="job-header">
+                    <h4 class="job-title">Maquilladora Profesional</h4>
+                    <span class="job-date">2009</span>
+                </div>
                 <p class="job-company">DeTena Producciones & Universidad U.N.E.D</p>
                 <p class="job-desc">Encargada del maquillaje, peinado y mantenimiento estético de músicos durante grabaciones en plató para DeTena Producciones. Prácticas en producciones audiovisuales y ejecutivas para la U.N.E.D.</p>
             </div>
