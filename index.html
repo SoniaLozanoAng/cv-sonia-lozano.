@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonia Lozano Anguiano - Portfolio & CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #B58373; /* Tono Terracota/Rose */
+            --bg-color: #FAFAF7; /* Blanco roto cálido */
+            --text-dark: #2C2C2C;
+            --text-light: #5A5A5A;
+            --accent-color: #D4B8B1;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: 35% 65%;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        /* Columna Izquierda */
+        .sidebar {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            padding: 50px 30px;
+        }
+
+        .sidebar h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .sidebar h2 {
+            font-size: 1rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            color: #F0E6E4;
+        }
+
+        .contact-info, .skills-info, .education-info {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar p {
+            font-size: 0.9rem;
+            margin: 8px 0;
+            font-weight: 300;
+        }
+
+        .skills-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .skills-list li {
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .skills-list li::before {
+            content: '✦';
+            color: var(--accent-color);
+            margin-right: 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Columna Derecha */
+        .main-content {
+            padding: 50px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            font-style: italic;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+        }
+
+        .job {
+            margin-bottom: 25px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin: 0 0 5px 0;
+        }
+
+        .job-company {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            float: right;
+            font-weight: 400;
+        }
+
+        .job-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 0;
+                border-radius: 0;
+            }
+            .sidebar {
+                padding: 40px 20px;
+            }
+            .main-content {
+                padding: 40px 20px;
+            }
+            .job-date {
+                float: none;
+                display: block;
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Columna Izquierda: Perfil y Datos -->
+    <div class="sidebar">
+        <h1>Sonia Lozano Anguiano</h1>
+        <h2>Retail & Visual Merchandising</h2>
+
+        <div class="contact-info">
+            <div class="sidebar-title">Contacto</div>
+            <p>📍 28045 Madrid</p>
+            <p>📱 +34 680 637 668</p>
+            <p>✉️ sonia.l.anguiano@hotmail.es</p>
+        </div>
+
+        <div class="skills-info">
+            <div class="sidebar-title">Herramientas & IT</div>
+            <ul class="skills-list">
+                <li>SAP & Citrix</li>
+                <li>Workday</li>
+                <li>Cajas El Corte Inglés (Nexo)</li>
+                <li>Paquete Office</li>
+            </ul>
+        </div>
+
+        <div class="skills-info">
+            <div class="sidebar-title">Competencias</div>
+            <ul class="skills-list">
+                <li>Gestión y Administración</li>
+                <li>Visual Merchandising</li>
+                <li>Atención al Cliente Premium</li>
+                <li>Proactividad y Empatía</li>
+                <li>Resolución Creativa</li>
+            </ul>
+        </div>
+
+        <div class="education-info">
+            <div class="sidebar-title">Educación</div>
+            <p><strong>Curso Avanzado de Inglés Comercial</strong><br>British Studium (2018-2022)</p>
+            <br>
+            <p><strong>Téc. Superior en Educación Infantil</strong><br>Colegio Jesús María (2012-2014)</p>
+            <br>
+            <p><strong>Téc. Superior en Asesoría de Imagen Personal y Protocolo</strong><br>IES Santa Engracia (2009-2011)</p>
+        </div>
+    </div>
+
+    <!-- Columna Derecha: Experiencia -->
+    <div class="main-content">
+        
+        <div class="section">
+            <h3 class="section-title">Objetivos Profesionales</h3>
+            <p class="about-text">
+                Brindar soluciones creativas y experiencias trascendentales a través de un producto o servicio. Dispuesta a seguir aprendiendo con la mejor actitud, demostrando que todo suma. Especial interés en el sector de la imagen, perfumes y maquillajes.
+            </p>
+        </div>
+
+        <div class="section">
+            <h3 class="section-title">Experiencia Profesional</h3>
+
+            <div class="job">
+                <h4 class="job-title">Store Manager / Visual Merchandiser <span class="job-date">2016 - Actualidad</span></h4>
+                <p class="job-company">VF Corporation (Eastpak - El Corte Inglés)</p>
+                <p class="job-desc">Responsable integral de la gestión y la administración del córner. Encargada del visual merchandising y del asesoramiento personalizado, asegurando los estándares de calidad de la marca Eastpak dentro del grupo VF.</p>
+            </div>
+
+            <div class="job">
+                <h4 class="job-title">Especialista en Logística y Retail <span class="job-date">2015 - 2016</span></h4>
+                <p class="job-company">SVD SiVasDescalzo</p>
+                <p class="job-desc">Gestión operativa abarcando desde la exposición de nuevas firmas hasta la reposición de stock. Preparación del picking y packing de pedidos online en almacén. Responsable del visual, cobro, gestión de devoluciones, y apertura/cierre de tienda.</p>
+            </div>
+
+            <div class="job">
+                <h4 class="job-title">Vendedora Especialista <span class="job-date">2015</span></h4>
+                <p class="job-company">Primark Gran Vía</p>
+                <p class="job-desc">Participación clave en la inauguración de la primera tienda del grupo Associated British Foods en Madrid. Funciones de reposición, venta directa y atención al cliente en un entorno de alto volumen.</p>
+            </div>
+
+            <div class="job">
+                <h4 class="job-title">Vendedora Especialista <span class="job-date">2012</span></h4>
+                <p class="job-company">Decathlon</p>
+                <p class="job-desc">Atención al cliente personalizada, asesoramiento técnico, venta y reposición continua de productos deportivos.</p>
+            </div>
+
+            <div class="job">
+                <h4 class="job-title">Atención al Cliente y Stock <span class="job-date">2011</span></h4>
+                <p class="job-company">C&A</p>
+                <p class="job-desc">Realización de pedidos, control logístico básico, reposición de stock en planta y atención directa al cliente.</p>
+            </div>
+
+            <div class="job">
+                <h4 class="job-title">Maquilladora Profesional <span class="job-date">2009</span></h4>
+                <p class="job-company">DeTena Producciones & Universidad U.N.E.D</p>
+                <p class="job-desc">Encargada del maquillaje, peinado y mantenimiento estético de músicos durante grabaciones en plató para DeTena Producciones. Prácticas en producciones audiovisuales y ejecutivas para la U.N.E.D.</p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
